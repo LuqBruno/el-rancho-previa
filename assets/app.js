@@ -12,6 +12,21 @@
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var EASE = [0.22, 1, 0.36, 1];
 
+  // ---- abertura: portão (a classe gate-on vem do script no <head>) ----
+  var GATE = root.classList.contains("gate-on") ? 1.35 : 0; // segundos a somar nas entradas do hero
+  if (GATE) {
+    var gateEl = document.querySelector(".gate"), done = false;
+    var openGate = function () {
+      if (done) return; done = true;
+      root.classList.remove("gate-on");
+      try { sessionStorage.setItem("er-portao", "1"); } catch (e) {}
+    };
+    // toque, clique ou tecla pulam a abertura; ela some sozinha em 2,5 s
+    if (gateEl) gateEl.addEventListener("click", openGate);
+    window.addEventListener("keydown", openGate, { once: true });
+    setTimeout(openGate, 2500);
+  }
+
   // logo oficial: se o arquivo faltar, fica o nome em texto
   var logo = $(".brand__logo");
   function logoOk(ok) { root.classList.add(ok ? "has-logo" : "no-logo"); }
@@ -53,12 +68,12 @@
   var sp = function (s, d) { return spring ? { type: spring, stiffness: s, damping: d } : { duration: 0.9, ease: EASE }; };
   $$(".ln__i").forEach(function (el, i) {
     el.style.transform = "translateY(108%)";
-    animate(el, { transform: ["translateY(108%)", "translateY(0%)"] }, Object.assign({ delay: 0.25 + i * 0.12 }, sp(80, 17)));
+    animate(el, { transform: ["translateY(108%)", "translateY(0%)"] }, Object.assign({ delay: GATE + 0.25 + i * 0.12 }, sp(80, 17)));
   });
   [".hero__logo", ".hero .eyebrow", ".hero__lead", ".hero__cta", ".hero__tag"].forEach(function (s, i) {
     var el = $(s); if (!el) return;
     el.style.opacity = 0;
-    animate(el, { opacity: [0, 1], transform: ["translateY(16px)", "translateY(0px)"] }, { delay: (s === ".hero__logo" ? 0.05 : 0.55) + i * 0.08, duration: 0.9, ease: EASE });
+    animate(el, { opacity: [0, 1], transform: ["translateY(16px)", "translateY(0px)"] }, { delay: GATE + (s === ".hero__logo" ? 0.05 : 0.55) + i * 0.08, duration: 0.9, ease: EASE });
   });
   var heroImg = $(".hero__bg");
   if (heroImg) {

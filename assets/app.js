@@ -71,14 +71,10 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
         if (!en.isIntersecting) return;
+        // revelação por classe + transição CSS: começa no mesmo quadro em que o elemento entra.
+        // (a máscara fica na foto, não na figura: o observador não enxerga elemento recortado por inteiro)
         var el = en.target; io.unobserve(el);
-        if (el.classList.contains("curtain")) {
-          // a máscara fica na foto, não na figura: o observador não enxerga elemento recortado por inteiro
-          animate(el.querySelector("img"), { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 1.1, ease: EASE });
-          el.classList.add("in");
-        } else {
-          animate(el, { opacity: [0, 1], transform: ["translateY(24px)", "translateY(0px)"] }, { duration: 0.85, ease: EASE });
-        }
+        el.classList.add("in");
       });
     }, { threshold: 0.12 });
     $$(".reveal,.curtain").forEach(function (e) { io.observe(e); });

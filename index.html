@@ -11,8 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero-1248.webp" imagesrcset="assets/img/hero-720.webp 720w, assets/img/hero-1248.webp 1248w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" as="image" media="(min-width: 700px)" href="assets/img/hero-d-1440.webp" imagesrcset="assets/img/hero-d-720.webp 720w, assets/img/hero-d-1440.webp 1440w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 699px)" href="assets/img/hero-m-941.webp" imagesrcset="assets/img/hero-m-720.webp 720w, assets/img/hero-m-941.webp 941w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -26,8 +27,8 @@
 <header class="top" id="top">
   <a class="brand" href="#inicio" aria-label="El Rancho, início"><img class="brand__logo logo-img" src="assets/img/logo-el-rancho.png" width="480" height="320" alt=""><span class="brand__t">El Rancho</span></a>
   <nav class="nav" aria-label="Principal">
-    <a href="#domingo">Domingo</a>
-    <a href="#pesca">Pesca</a>
+    <a href="#domingo">Comida</a>
+    <a href="#natureza">Natureza</a>
     <a href="#eventos">Eventos</a>
     <a href="#contato">Contato</a>
   </nav>
@@ -39,7 +40,10 @@
 <!-- 1. HERO -->
 <section class="hero" id="inicio">
   <div class="hero__bg">
-    <img src="assets/img/hero-1248.webp" srcset="assets/img/hero-720.webp 720w, assets/img/hero-1248.webp 1248w" sizes="100vw" width="1248" height="1248" alt="Lavandas e flores brancas em primeiro plano, com montanhas, palmeira e o céu da tarde ao fundo, no El Rancho" fetchpriority="high">
+    <picture>
+      <source media="(max-width: 699px)" srcset="assets/img/hero-m-720.webp 720w, assets/img/hero-m-941.webp 941w" sizes="100vw" width="941" height="1671">
+      <img src="assets/img/hero-d-1440.webp" srcset="assets/img/hero-d-720.webp 720w, assets/img/hero-d-1440.webp 1440w" sizes="100vw" width="1448" height="1086" alt="Balanço de madeira à beira do lago do El Rancho, com montanhas e céu de nuvens ao fundo" fetchpriority="high">
+    </picture>
   </div>
   <div class="hero__in">
     <img class="hero__logo logo-img" src="assets/img/logo-el-rancho.png" width="480" height="320" alt="Logo do Restaurante El Rancho">
@@ -48,10 +52,10 @@
       <span class="ln"><span class="ln__i">Restaurante</span></span>
       <span class="ln"><span class="ln__i">ao meio <em>da natureza.</em></span></span>
     </h1>
-    <p class="hero__lead">Almoço aos domingos, pesca esportiva e eventos, num lugar feito para ficar com a família.</p>
+    <p class="hero__lead">Buffet de comida caseira, pescaria, cavalos e espaço para os seus eventos, num lugar feito para ficar com a família.</p>
     <div class="hero__cta">
       <a class="btn btn--lg" data-wa="Olá! Vim pela página e quero fazer uma reserva no El Rancho." href="#">Reservar pelo WhatsApp</a>
-      <a class="link" href="#domingo">Conhecer o domingo <span aria-hidden="true">↓</span></a>
+      <a class="link" href="#domingo">Ver o buffet <span aria-hidden="true">↓</span></a>
     </div>
   </div>
   <p class="hero__tag"><span class="pulse"></span> Em breve, um novo espaço para você e sua família</p>
@@ -60,9 +64,9 @@
 <!-- 2. DOMINGO -->
 <section class="sec sec--dom" id="domingo" aria-labelledby="dom-t">
   <div class="sec__head">
-    <p class="eyebrow reveal"><span class="dot"></span> Todo domingo</p>
-    <h2 id="dom-t" class="h2 reveal">Comida caseira <em>posta à mesa.</em></h2>
-    <p class="lead reveal">Buffet completo, salgadinhos, pizzas e pratos preparados com o carinho de quem cozinha para a família.</p>
+    <p class="eyebrow reveal"><span class="dot"></span> Comida caseira</p>
+    <h2 id="dom-t" class="h2 reveal">Buffet completo, <em>do salgado ao doce.</em></h2>
+    <p class="lead reveal">Buffet completo com variedades de carnes, peixe, camarão, saladas, acompanhamentos e sobremesas.</p>
     <dl class="hrs reveal">
       <div><dt>Almoço aos domingos</dt><dd>11h30 às 15h</dd></div>
       <div><dt>Reservas</dt><dd>WhatsApp</dd></div>
@@ -70,32 +74,43 @@
     <a class="btn reveal" data-wa="Olá! Vim pela página e quero reservar o almoço de domingo no El Rancho." href="#">Reservar o almoço</a>
   </div>
   <div class="mosaic">
-    <figure class="ph ph--a curtain"><img src="assets/img/panelas-1012.webp" srcset="assets/img/panelas-720.webp 720w, assets/img/panelas-1012.webp 1012w" sizes="(min-width:900px) 34vw, 90vw" width="1013" height="827" alt="Panelas pretas do buffet com pratos quentes e conchas" loading="lazy"></figure>
-    <figure class="ph ph--b curtain"><img src="assets/img/prato-1248.webp" srcset="assets/img/prato-720.webp 720w, assets/img/prato-1248.webp 1248w" sizes="(min-width:900px) 38vw, 90vw" width="1248" height="624" alt="Prato servido com carnes, mandioca e saladas, e um copo de cerveja ao fundo" loading="lazy"></figure>
-    <figure class="ph ph--c curtain"><img src="assets/img/buffet-1136.webp" srcset="assets/img/buffet-720.webp 720w, assets/img/buffet-1136.webp 1136w" sizes="(min-width:900px) 26vw, 70vw" width="682" height="746" alt="Bandejas do buffet com massas, pizzas e salgados" loading="lazy"></figure>
-    <p class="cap">Fotos: @restauranteelranchotb</p>
+    <figure class="ph ph--a curtain"><img src="assets/img/panelas-1080.webp" srcset="assets/img/panelas-720.webp 720w, assets/img/panelas-1080.webp 1080w" sizes="(min-width:900px) 30vw, 90vw" width="1080" height="1350" alt="Panelas pretas do buffet com carnes, arroz, farofa e acompanhamentos, junto à parede de tijolos" loading="lazy"></figure>
+    <figure class="ph ph--c curtain"><img src="assets/img/frituras-1080.webp" srcset="assets/img/frituras-720.webp 720w, assets/img/frituras-1080.webp 1080w" sizes="(min-width:900px) 24vw, 45vw" width="1080" height="1350" alt="Camarões e peixe empanado no buffet" loading="lazy"></figure>
+    <div class="doces" aria-label="Sobremesas">
+      <figure class="ph curtain"><img src="assets/img/pudim-540.webp" width="540" height="675" alt="Pudim de leite sobre tábua de tronco" loading="lazy"><figcaption>Pudim</figcaption></figure>
+      <figure class="ph curtain"><img src="assets/img/morangos-540.webp" width="540" height="675" alt="Sobremesa com morangos e uvas em travessa de vidro" loading="lazy"><figcaption>Com frutas</figcaption></figure>
+      <figure class="ph curtain"><img src="assets/img/chocolate-540.webp" width="540" height="675" alt="Sobremesa de chocolate com bombons" loading="lazy"><figcaption>Chocolate</figcaption></figure>
+      <figure class="ph curtain"><img src="assets/img/merengue-540.webp" width="540" height="675" alt="Torta com cobertura de merengue" loading="lazy"><figcaption>Merengue</figcaption></figure>
+    </div>
+    <p class="cap">Fotos enviadas pelo El Rancho</p>
   </div>
 </section>
 
-<!-- 3. PESCA -->
-<section class="sec sec--pesca" id="pesca" aria-labelledby="pesca-t">
+<!-- 3. NATUREZA -->
+<section class="sec sec--pesca" id="natureza" aria-labelledby="nat-t">
   <svg class="ripples" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
     <circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="40"/>
     <line x1="200" y1="-400" x2="200" y2="196"/>
     <circle class="ripples__f" cx="200" cy="200" r="7"/>
   </svg>
   <div class="pesca__in">
-    <p class="eyebrow reveal"><span class="dot"></span> Pesca esportiva</p>
-    <h2 id="pesca-t" class="h2 reveal">A emoção de uma boa pescaria, <em>à beira do lago.</em></h2>
-    <p class="lead reveal">Aproveitar a tranquilidade da natureza e colecionar momentos especiais com a família e os amigos.</p>
+    <p class="eyebrow reveal"><span class="dot"></span> Além do almoço</p>
+    <h2 id="nat-t" class="h2 reveal">Pescaria, cavalo e <em>um lugar ao meio da natureza.</em></h2>
+    <p class="lead reveal">Temos pescaria, cavalo, alguns animais e um lugar ao meio da natureza para aproveitar com a família e os amigos.</p>
     <figure class="quote reveal">
       <blockquote><p>“Muito mais que um almoço, uma experiência para toda a família!”</p></blockquote>
       <figcaption>@restauranteelranchotb, em legenda do restaurante</figcaption>
     </figure>
-    <ul class="chips reveal" aria-label="O que o lugar reúne">
-      <li>Natureza</li><li>Lazer</li><li>Pescaria</li><li>Comida caseira</li>
-    </ul>
-    <a class="btn reveal" data-wa="Olá! Vim pela página e quero saber como funciona a pescaria no El Rancho." href="#">Perguntar sobre a pescaria</a>
+  </div>
+  <ul class="trilha" aria-label="O que tem no El Rancho" tabindex="0">
+    <li class="card curtain"><img src="assets/img/pescaria-720.webp" width="720" height="960" alt="Rapaz de costas pescando com vara à beira do lago" loading="lazy"><span>Pescaria</span></li>
+    <li class="card curtain"><img src="assets/img/cavalo-720.webp" width="720" height="960" alt="Cavalo marrom selado, com montanhas ao fundo" loading="lazy"><span>Cavalo</span></li>
+    <li class="card curtain"><img src="assets/img/animais-720.webp" width="720" height="960" alt="Uma vaca branca e duas cabras de perto, na cerca" loading="lazy"><span>Animais</span></li>
+    <li class="card curtain"><img src="assets/img/aves-720.webp" width="720" height="960" alt="Patos à beira do lago no fim de tarde" loading="lazy"><span>O lago</span></li>
+    <li class="card curtain"><img src="assets/img/montaria-720.webp" width="720" height="960" alt="Pessoa montada a cavalo no gramado perto do lago" loading="lazy"><span>Passeio a cavalo</span></li>
+  </ul>
+  <div class="pesca__in pesca__cta">
+    <a class="btn reveal" data-wa="Olá! Vim pela página e quero saber sobre a pescaria e os cavalos no El Rancho." href="#">Perguntar sobre a pescaria e os cavalos</a>
   </div>
 </section>
 
@@ -103,16 +118,19 @@
 <section class="sec sec--ev" id="eventos" aria-labelledby="ev-t">
   <div class="ev__in">
     <div>
-      <p class="eyebrow reveal"><span class="dot"></span> Eventos</p>
-      <h2 id="ev-t" class="h2 reveal">Datas especiais <em>pedem uma boa mesa.</em></h2>
-      <p class="lead reveal">Almoços de Natal, cafés da tarde e comemorações em família. Para eventos, é só entrar em contato e combinar.</p>
+      <p class="eyebrow reveal"><span class="dot"></span> Datas especiais e eventos</p>
+      <h2 id="ev-t" class="h2 reveal">A sua comemoração, <em>ao meio da natureza.</em></h2>
+      <ul class="chips reveal" aria-label="Tipos de evento">
+        <li>Casamento</li><li>Aniversário</li><li>Confraternização</li><li>Outros eventos</li>
+      </ul>
+      <p class="lead reveal">Casamento, aniversário, confraternização e outros eventos. Conte a data e o tamanho da festa, e a casa responde pelo WhatsApp.</p>
       <a class="btn reveal" data-wa="Olá! Vim pela página e quero fazer um orçamento de evento no El Rancho." href="#">Falar sobre um evento</a>
+      <aside class="novo reveal" aria-label="Novidade">
+        <span class="novo__k">Em breve</span>
+        <p class="novo__t">Um novo espaço para você e sua família.</p>
+      </aside>
     </div>
-    <aside class="novo reveal" aria-label="Novidade">
-      <span class="novo__k">Em breve</span>
-      <p class="novo__t">Um novo espaço para você e sua família.</p>
-      <p class="novo__s">Os detalhes serão divulgados pelo restaurante.</p>
-    </aside>
+    <figure class="ph ev__foto curtain"><img src="assets/img/drinks-1024.webp" srcset="assets/img/drinks-720.webp 720w, assets/img/drinks-1024.webp 1024w" sizes="(min-width:900px) 34vw, 90vw" width="1024" height="1280" alt="Dois drinks com limão e maracujá em copos com a marca El Rancho" loading="lazy"></figure>
   </div>
 </section>
 
@@ -132,7 +150,7 @@
 </main>
 
 <footer class="foot">
-  <p>Prévia conceitual por Bruno Luque. Fotos e informações do perfil público @restauranteelranchotb, consultado em 25/11/2026. Não é o site oficial do Restaurante El Rancho.</p>
+  <p>Prévia conceitual por Bruno Luque. Fotos e textos enviados pelo restaurante em 26/11/2026 e informações do perfil público @restauranteelranchotb. Não é o site oficial do Restaurante El Rancho.</p>
 </footer>
 
 <a class="sticky-cta" data-wa="Olá! Vim pela página e quero fazer uma reserva no El Rancho." href="#">Reservar pelo WhatsApp</a>
@@ -142,6 +160,6 @@
 </a>
 
 <script src="assets/js/motion.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=2"></script>
 </body>
 </html>
